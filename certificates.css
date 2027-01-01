@@ -1,0 +1,60 @@
+/* Certificate gallery, matching the portfolio's existing black, white and gold palette. */
+.credentials-heading{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;padding-bottom:36px;border-bottom:1px solid var(--rule)}
+.credentials-heading h1 span{color:#ae7d34}
+.credentials-heading .intro{font-size:1.1rem}
+.credentials-heading .eyebrow{margin-bottom:12px}
+.credentials-instruction{display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:.93rem;line-height:1.45;padding-bottom:4px}
+.credentials-instruction svg{width:18px;height:18px;color:#906124}
+.credentials-page .credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.7vw,38px);border:0;margin-top:36px}
+.credentials-page .credential-grid article{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:0;border:1px solid #e3e1dd;border-radius:17px;background:white;overflow:hidden;box-shadow:0 10px 28px -20px #1d1d1e38;min-width:0;transition:box-shadow .5s}
+.credentials-page .credential-grid article:focus-within,.credentials-page .credential-grid article:hover{box-shadow:0 16px 34px -21px #28221b60}
+.credential-visual{width:100%;position:relative;display:grid;place-items:center;aspect-ratio:1.58;overflow:hidden;isolation:isolate;perspective:1100px;cursor:zoom-in;background:radial-gradient(ellipse at 58% 32%,#e4e8e9,#c9d1d5 58%,#bac3c8)}
+.credential-visual.excel{background:radial-gradient(ellipse at 48% 33%,#ece8df,#d8d1bd 65%,#c6bfad)}
+.credential-visual.powerbi{background:radial-gradient(ellipse at 45% 34%,#e1e6ee,#cbd4e3 65%,#bec9d7)}
+.credential-visual.dfe{background:radial-gradient(ellipse at 48% 33%,#e8e7e6,#d3ceca 65%,#c4c0bd)}
+.credential-visual:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#46586214 1px,transparent 1px),linear-gradient(#46586214 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(158deg,#000,transparent 85%)}
+.credential-frame{display:flex;align-items:center;justify-content:center;position:absolute;inset:9% 8%;width:auto;height:auto;max-width:none;max-height:none;margin:0!important;transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));transform-style:preserve-3d;transition:transform .45s var(--ease);filter:drop-shadow(0 10px 10px #24221e29)}
+.credential-visual:is(:hover,:focus-visible) .credential-frame{transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) translate3d(0,-3px,8px)}
+.credentials-page .credential-grid .credential-frame img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;user-select:none}
+.credential-frame:after{content:'';position:absolute;inset:0;background:linear-gradient(118deg,transparent 25%,#fff5 43%,transparent 58%);transform:translateX(-105%);opacity:0;pointer-events:none;transition:transform .8s ease,opacity .35s}
+.credential-visual:hover .credential-frame:after{transform:translateX(105%);opacity:.65}
+.credentials-page .credential-grid .credential-enlarge{position:absolute;right:13px;top:13px;width:38px;height:38px;border-radius:50%;background:white;color:#232526;display:grid;place-items:center;margin:0;letter-spacing:normal}
+.credential-enlarge svg{width:20px;height:20px}
+.credential-copy{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(21px,2.65vw,34px)}
+.credential-copy .eyebrow{margin-bottom:10px}
+.credentials-page .credential-grid h2{font-size:clamp(1.55rem,2.3vw,2.24rem);letter-spacing:-.041em;line-height:1.16;margin:0 0 13px;font-weight:690;max-width:23ch}
+.credential-meta{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;width:100%;flex-wrap:wrap;margin-bottom:3px;color:#414447;font-size:.88rem;font-weight:550}
+.credentials-page .credential-meta span{margin:0;color:#414447;text-transform:none;letter-spacing:normal;font-size:inherit;font-weight:600;line-height:1.4}
+.credential-meta time{color:#606568;font-weight:500;font-size:.86rem}
+.credential-duration{color:var(--bronze);font-size:.88rem;margin-top:4px;font-weight:550}
+.credential-description{font-size:1rem;line-height:1.64;margin:15px 0 19px;color:var(--slate)}
+.credential-skills{display:flex;gap:7px;flex-wrap:wrap;list-style:none;padding:0;margin:auto 0 23px}
+.credential-skills li{border:1px solid #e2dbcf;border-radius:6px;padding:4px 9px;background:#f8f7f4;color:#454343;font-size:.84rem;font-weight:500}
+.credential-actions{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:18px}
+.credential-open.btn{min-height:43px;font-size:.88rem;padding:11px 18px;background:#191b1d;color:white;border-color:#191b1d}
+.credential-open.btn:hover{background:#483723;border-color:#483723;color:white}
+.credential-actions .underline{font-size:.91rem;color:var(--bronze)}
+/* Full-size certificate browser. Actual images remain unaltered. */
+.credential-viewer{border:1px solid #45484a;padding:0;background:#121719;color:white;width:min(97vw,1500px);height:min(94dvh,1060px);max-width:none;max-height:none;border-radius:16px;overflow:hidden;margin:auto}
+.credential-viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.credential-viewer::backdrop{background:#080a0de0;backdrop-filter:blur(6px)}
+.credential-view-header{padding:15px 23px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24;background:#1c2023;position:relative}
+.credential-view-header h2{font-size:clamp(1.1rem,2vw,1.6rem);line-height:1.25;color:white;text-wrap:pretty;letter-spacing:-.025em}
+.credential-view-header p{font-size:.88rem;color:#cbd0d4;margin-top:3px}
+.credential-viewer button{border:1px solid #ffffff36;border-radius:8px;min-height:38px;display:grid;place-items:center;padding:6px 13px;color:#f5f5f3;font-size:.9rem;font-weight:570;background:#252a2e}
+.credential-viewer button:hover{color:#171a1d;background:var(--gold);border-color:var(--gold)}
+.credential-viewer button:disabled{color:#8c9295;background:#24292d;border-color:#ffffff17;cursor:default}
+.credential-viewer button svg{width:21px;height:21px}
+.credential-view-header button{flex-shrink:0;width:42px;height:42px;padding:0}
+.credential-canvas{overflow:auto;min-width:0;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#70787d #262c30;background:radial-gradient(ellipse at 50% 45%,#3a4146,#171c21 60%);touch-action:pan-x pan-y pinch-zoom}
+.credential-paper{display:grid;place-items:center;min-width:100%;min-height:100%;padding:14px}
+.credential-paper img{display:block;max-width:none;max-height:none;object-fit:contain;background:white;box-shadow:0 15px 40px #06080983;user-select:none}
+.credential-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 22px;background:#1c2023;border-top:1px solid #ffffff24}
+.credential-pages,.credential-zoom{display:flex;align-items:center;gap:9px}
+.credential-counter,.credential-zoom-percent{font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center;min-width:48px;color:#e3e5e5}
+.credential-zoom button{min-width:38px;padding:6px 10px}
+@media(max-width:850px){.credentials-heading{gap:17px;align-items:flex-start;flex-direction:column;padding-bottom:26px}.credentials-instruction{padding:0}.credentials-page .credential-grid{gap:19px}.credential-visual{aspect-ratio:1.44}.credential-copy{padding:21px}}
+@media(max-width:620px){.credentials-page .credential-grid{grid-template-columns:1fr;margin-top:27px;gap:24px}.credential-visual{aspect-ratio:1.48}.credential-copy{padding:22px}.credentials-page .credential-grid h2{font-size:1.68rem}.credential-description{font-size:.98rem}.credential-skills{margin-bottom:17px}.credentials-page .credential-grid .credential-enlarge{width:32px;height:32px;right:10px;top:10px}.credential-enlarge svg{width:18px;height:18px}.credential-viewer{width:100%;height:100dvh;border-radius:0;border:0}.credential-view-header{padding:12px 14px;gap:10px}.credential-view-header h2{font-size:1.12rem}.credential-view-header p{font-size:.8rem}.credential-toolbar{padding:10px 12px;flex-wrap:wrap;justify-content:center;gap:9px}.credential-pages,.credential-zoom{justify-content:center;flex:1 1 100%}.credential-viewer button{min-height:40px}.credential-view-header button{width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){.credential-frame,.credential-frame:after{transition:none!important;transform:none!important}.credential-frame:after{display:none}}
+.paused .credential-frame,.paused .credential-frame:after{transform:none!important;transition:none!important}
+
